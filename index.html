@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hastings District Libraries</title>
+
+        <link rel="stylesheet" type="text/css" href="CSS/style.css">
+    </head>
+
+    <body>
+        <nav>
+            <div class="logo" id="active">
+                <a href="index.html"><img src="Images/logo.png" alt="Hastings District Libraries Logo"></a>
+            </div>
+
+            <div class="navigation">
+                <div id="links">
+                    <a href="catalogue.html"><div class="link">Catalogue</div></a>
+                    <a href="events_programmes.html"><div class="link">Events</div></a>
+                    <a href="contact_us.html"><div class="link">Contact Us</div></a>
+                    <a href="more_resources.html"><div class="link">More Resources</div></a>
+                </div>
+            </div>
+
+            <div class="loginsearch">
+                <div>
+                    <div class="login">
+                        <a href="login.html"><button>Login</button></a>
+                    </div>
+
+                    <div class="search">
+                        <input type="text" id="nav_search_input" onchange="redirectToSearch()">
+                        <button onclick="redirectToSearch()">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accessibility-options" id="accessibility-window">
+                <div id="speaker">
+                    <img src="Images/Accessibility Icons/Speaker.png" alt="Talk Aloud" onclick="speakText()">
+                </div>
+                <div id="translate">
+                    <img src="Images/Accessibility Icons/Translate.png" alt="Translate" onclick="openTranslate()">
+                </div>
+                <div id="close">
+                    <img src="Images/Accessibility Icons/Cross.png" alt="Close Options" onclick="closeOptions()">
+                </div>
+            </div>
+            <div id="google_translate_element" class="closed"></div>
+        </nav>
+
+        <main>
+            <div class="picture-grid">
+                <div class="picture-container-left">
+                    <a href="events_programmes.html"><div id="event-slideshow">
+                        <!--JS will place the slideshow in this div-->
+                    </div></a>
+                    <div id="text">
+                        <h1>Hastings District Libraries</h1>
+                        <h2>Nau Mai, Haere Mai</h2>
+                        <p>
+                            Welcome to the Hastings District Libraries in Hawke's Bay, New Zealand.
+                            <br>
+                            We are your hub for books, eBooks, DVDs, talking books, magazines, newspapers, online resources, free WiFi and more.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="picture-container-right">
+                    <a href="catalogue.html"><img src="Images/Home/Catalogue.jpg" alt="Click Here to Browse the Catalogue"></a>
+                    <div id="text">
+                        <h1>Browse the Catalogue</h1>
+                        <p>To use the catalogue, simply enter the title of a book you're looking for, and press search! If we have the book, you'll be able to find information about it, such as it's name, author, publication date, and a short blurb.</p>
+
+                    </div>
+                </div>
+
+                <div class="picture-container-left">
+                    <a href="events_programmes.html"><img src="Images/Home/Events.jpg" alt="Click Here to Browse Events"></a>
+                    <div id="text">
+                        <h1>Join an Event or Programme</h1>
+                        <p>
+                            We have many recurring programmes and events that you can join. Whether that be arts and crafts, some Dungeons and Dragons, or anything inbetween, we're your place for it.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="picture-container-right">
+                    <a href="contact_us.html"><img src="Images/Home/Contact Us.png" alt="Click Here to Contact Us"></a>
+                    <div id="text">
+                        <h1>Contact Us</h1>
+                        <p>
+                            If you have any queries or feedback, would like to join the library, or anything else, fill out a form to get in touch with an expert librarian!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="picture-container-left">
+                    <a href="more_resources.html"><img src="Images/Home/More Resources.jpg" alt="Click Here to see our Additional Resources"></a>
+                    <div id="text">
+                        <h1>More Resources</h1>
+                        <p>
+                            We offer an array of external resources that you might like to try out, such as Libby, our eReader.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="opening-hours">
+                <h2>Opening Hours</h2>
+                <div class="box" id="hc">
+                    <h3>Hastings</h3>
+                    <table>
+                        <tr>
+                            <th>Monday</th>
+                            <td>10.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Tuesday</th>
+                            <td>9.00am - 7.00pm</td>
+                        </tr>
+                        <tr>
+                            <th>Wednesday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Thursday</th>
+                            <td>9.00am - 7.00pm</td>
+                        </tr>
+                        <tr>
+                            <th>Friday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Saturday</th>
+                            <td>10.00am - 4.00pm</td>
+                        </tr>
+                        <tr>
+                            <th>Sunday</th>
+                            <td>1.00pm - 4.00pm</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="box" id="hn">
+                    <h3>Havelock North</h3>
+                    <table>
+                        <tr>
+                            <th>Monday</th>
+                            <td>10.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Tuesday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Wednesday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Thursday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Friday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Saturday</th>
+                            <td>10.00am - 4.00pm</td>
+                        </tr>
+                        <tr>
+                            <th>Sunday</th>
+                            <td>CLOSED</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="box" id="fl">
+                    <h3>Flaxmare</h3>
+                    <table>
+                        <tr>
+                            <th>Monday</th>
+                            <td>10.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Tuesday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Wednesday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Thursday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr> 
+                            <th>Friday</th>
+                            <td>9.00am - 5.30pm</td>
+                        </tr>
+                        <tr>
+                            <th>Saturday</th>
+                            <td>10.00am - 4.00pm</td>
+                        </tr>
+                        <tr>
+                            <th>Sunday</th>
+                            <td>CLOSED</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+			<iframe width="100%" height="350" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" title="HDC Libraries Location" style="display:block;padding:30px;padding-top:0;" src="https://napier-city.maps.arcgis.com/apps/Embed/index.html?webmap=d9896fa441a44b7bbf18f22942406609&amp;extent=176.7443,-39.686,176.9138,-39.609&amp;zoom=true&amp;previewImage=false&amp;scale=false&amp;disable_scroll=true&amp;theme=light"></iframe>
+		</div>
+        </main>
+
+        <footer>
+            <p>ITWD5.130 Website Development — Created by Martyn Rolls</p>
+        </footer>
+
+        <!--Google Translate script-->
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+        <script src="JS/javascript.js"></script>
+    </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Search Results</title>
+
+        <link rel="stylesheet" type="text/css" href="CSS/style.css">
+    </head>
+
+    <body>
+        <nav>
+            <div class="logo">
+                <a href="index.html"><img src="Images/logo.png" alt="Hastings District Libraries Logo"></a>
+            </div>
+
+            <div class="navigation">
+                <div id="links">
+                    <a href="catalogue.html"><div class="link" id="active">Catalogue</div></a>
+                    <a href="events_programmes.html"><div class="link">Events</div></a>
+                    <a href="contact_us.html"><div class="link">Contact Us</div></a>
+                    <a href="more_resources.html"><div class="link">More Resources</div></a>
+                </div>
+            </div>
+
+            <div class="loginsearch">
+                
+            </div>
+
+            <div class="accessibility-options" id="accessibility-window">
+                <div id="speaker">
+                    <img src="Images/Accessibility Icons/Speaker.png" alt="Talk Aloud" onclick="speakText()">
+                </div>
+                <div id="translate">
+                    <img src="Images/Accessibility Icons/Translate.png" alt="Translate" onclick="openTranslate()">
+                </div>
+                <div id="close">
+                    <img src="Images/Accessibility Icons/Cross.png" alt="Close Options" onclick="closeOptions()">
+                </div>
+            </div>
+            <div id="google_translate_element" class="closed"></div>
+        </nav>
+
+        <main>
+            <div class="user-buttons">
+                <div class="filter" id="filter">
+                    <button onclick="openFilters()">Filters</button>
+                </div>
+
+                <div class="login">
+                    <a href="login.html"><button>Login</button></a>
+                </div>
+
+                <div class="search">
+                    <input type="text" id="nav_search_input" onchange="displayFilteredItems()">
+                    <button onclick="displayFilteredItems()">Search</button>
+                </div>
+            </div>
+
+            <div id="filters" class="closed">
+                <div class="option" onclick="closeFilters()">Close Filters</div>
+
+                <div id="narrow">
+
+                </div>
+            </div>
+
+            <div id="search-results">
+
+            </div>
+
+        </main>
+
+        <footer><p>ITWD5.130 Website Development — Created by Martyn Rolls</p></footer>
+
+        <!--Google Translate script-->
+        <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+        <script src="JS/javascript.js"></script>
+        <script src="JS/catalogue.js"></script>
+        <script src="JS/search.js"></script>
+    </body>
+</html>

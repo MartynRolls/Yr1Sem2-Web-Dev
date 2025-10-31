@@ -1,0 +1,798 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/**************** Header / Navigation Bar ****************/
+
+/* Layout */
+nav {
+    width: 100vw;
+    min-height: 100px;
+
+    /*fix navbar to top of screen*/
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    
+    background-color: rgb(19,69,146);
+
+    display: grid;
+    grid-template-areas:
+    'img link link link loginsearch';
+}
+
+/* Padding so the navbar doesn't cover content */
+main {padding-top: 100px;}
+
+/* Logo */
+nav .logo {
+    grid-area: img;
+
+    width: 15vw;
+
+    padding-left: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+nav .logo img {
+    height: 80px;
+    z-index: 1;
+}
+
+nav #active.logo::before {
+    content: "";
+    position: absolute;
+    left: -85px;
+    top: -205px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #ef6c2f;
+    z-index: -1;
+}
+
+/* Navigation links */
+nav .navigation {
+    grid-area: link;
+
+    padding-top: 10px;
+    
+    position: relative;
+    bottom: -64px;
+
+    width: 60vw;
+
+    max-height: 60px;
+    
+    text-align: center;
+}
+
+nav .navigation .link {
+    margin-left: 0.8vw;
+    margin-right: 0.8vw;
+    background-color: rgba(0,0,0,0);
+    width: 130px;
+    height: 30px;
+    display: inline-block;
+    padding-top: 3px;
+    
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+
+    transition: 0.3s;
+}
+
+nav .navigation .link:hover {
+    background-color: rgba(200, 200, 255, 0.3);
+    transition: 0.3s;
+}
+
+nav .navigation #active.link {background-color: #ef6c2f}
+
+/* Search Bar & Login Button*/
+nav .loginsearch {
+    grid-area: loginsearch;
+
+    width: 25vw;
+
+    padding-top: 20px;
+    padding-right: 10px;
+}
+
+nav .loginsearch .search {
+    display: flex;
+    margin-top: 10px;
+}
+
+nav .loginsearch .login {
+    display: flex;
+    margin-top: 10px;
+    margin-left: calc(25vw - 100px);
+}
+
+nav .loginsearch input {
+    background-color: rgba(255,255,255,0.2);
+    border: 1px solid #ef6c2f;
+    width: calc(25vw - 100px);
+    height: 25px;
+    color: white;
+}
+
+nav .loginsearch button {
+    background-color: #ef6c2f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+
+    border: 0;
+    width: 75px;
+    height: 25px;
+    
+    transition: 0.3s;
+}
+
+nav .loginsearch button:hover {
+    background-color: #f59061;
+    transition: 0.3s;
+}
+
+
+/* Layout is different on medium & small devices */
+@media only screen and (max-width: 1000px) {
+    nav {
+        grid-template-areas:
+        'img loginsearch'
+        'link link';
+    }
+    
+    main {padding-top: 130px;}
+
+    nav .navigation {
+        width: 100vw;
+        bottom: 0;
+    }
+    nav .logo {width: 35vw;}
+    nav .loginsearch {width: 65vw;}
+    nav .loginsearch input {width: calc(65vw - 100px);}
+    nav .loginsearch .login {margin-left: calc(65vw - 100px);}
+}
+
+
+/* Accessibility Options */
+nav .accessibility-options {
+    width: 50px;
+    min-height: 150px;
+
+    /*fix option to side of screen*/
+    position: fixed;
+    z-index: 1000;
+    top: 300px;
+    left: 0;
+    
+    background-color: rgb(19,69,146);
+}
+
+nav .accessibility-options.closed {
+    left: -50px;
+    transition: 1s;
+}
+
+nav .accessibility-options img {
+    width: 40px;
+    margin: 5px;
+}
+
+nav #google_translate_element {
+    /*fix option beside translate button*/
+    position: fixed;
+    z-index: 999;
+    top: 354px;
+    left: 50px;
+
+    max-height: 54px;
+    padding: 5px;
+    background-color: rgb(19,69,146);
+    
+    transition: 0.5s;
+}
+
+nav #google_translate_element.closed {
+    left: -200px;
+    transition: 0.5s;
+}
+
+
+/**************** Picture Grid System ****************/
+
+.picture-container-left {
+    display: grid;
+    grid-template-areas: 'img txt';
+
+    text-align: left;
+}
+
+.picture-container-right {
+    display: grid;
+    grid-template-areas: 'txt img';
+
+    text-align: right;
+}
+
+.picture-grid img {
+    grid-area: img;
+    width: 50vw;
+    display: block;
+}
+
+.picture-grid a {
+    transition: 0.3s;
+}
+
+.picture-grid a:hover {
+    transition: 0.3s;
+    opacity: 0.6;
+}
+
+.picture-grid #text {
+    grid-area: txt;
+    padding: 30px;
+    width: 50vw;
+}
+
+.picture-grid #text p {margin-top: 5px;}
+
+.picture-container-left #text p {padding-right: 10vw;}
+.picture-container-right #text  {padding-left: 10vw;}
+
+@media only screen and (max-width: 800px) {
+    .picture-grid img {
+        grid-area: 1 / span 2;
+        width: 100vw;
+    }
+
+    .picture-grid #text {
+        grid-area: 2 / span 2;
+        text-align: left;
+        width: 96vw;
+        margin-bottom: 50px;
+    }
+
+    .picture-container-left #text {padding-right: 30px;}
+    .picture-container-right #text {padding-left: 30px;}
+}
+
+/**************** Footer ****************/
+main {min-height: calc(100vh - 60px);}
+
+footer{
+    height: 50px;
+    margin-top: 10px;
+    background-color: rgb(245,245,245);
+
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/**************************************************/
+/**************** Home Page Styles ****************/
+/**************************************************/
+
+/**************** Event Carousel ****************/
+#event-slideshow {
+    grid-area: img;
+    width: 50vw;
+    display: block;
+    overflow: hidden;
+}
+
+#event-slideshow div {
+    float: left;
+    width: 0;
+    transition: 1s;
+    overflow: hidden;
+}
+
+#event-slideshow div.active {
+    width: 50vw;
+}
+
+#event-slideshow img {
+    width: 50vw;
+}
+
+@media only screen and (max-width: 800px) {
+    #event-slideshow {
+        grid-area: 1 / span 2;
+        width: 100vw;
+    }
+
+    #event-slideshow div.active {
+        float: left;
+        width: 100vw;
+        transition: 1s;
+        overflow: hidden;
+    }
+
+    #event-slideshow img {
+        width: 100vw;
+    }
+}
+
+/**************** Opening Hours Table ****************/
+.opening-hours {
+    grid-template-areas: 'title title title' 'hc hn fl';
+
+    background-color: rgb(245,245,245);
+    
+    margin: 30px;
+    padding: 20px;
+    display: grid;
+    text-align: left;
+}
+
+.opening-hours h2 {
+    grid-area: title;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.opening-hours h3 {
+    margin-bottom: 5px;
+}
+
+.opening-hours th {
+    width: 90px;
+}
+
+.opening-hours.box {
+    margin: 5px;
+}
+
+.opening-hours #hc {
+    grid-area: hc;
+}
+
+.opening-hours #hn {
+    grid-area: hn;
+}
+
+.opening-hours #fl {
+    grid-area: fl;
+}
+
+@media only screen and (max-width: 500px) {
+    .opening-hours {
+        display: block;
+        text-align: left;
+    }
+
+    .opening-hours.box {
+        grid-area: 1 / span 3;
+    }
+}
+
+/*******************************************************/
+/**************** Catalogue Page Styles ****************/
+/*******************************************************/
+
+/**************** Search Bar & Buttons ****************/
+main .user-buttons {
+    width: 100vw;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding-top: 15px;
+    padding-bottom: 15px;
+
+    /*fix inputs to top of screen, under the navbar*/
+    position: fixed;
+    z-index: 998;
+    top: 120px;
+    left: 0;
+    
+    display: grid;
+    grid-template-areas:
+    'filter search login';
+}
+
+main .user-buttons .search {
+    grid-area: search;
+
+    display: flex;
+    width: 60vw;
+    
+    padding-left: calc(5vw);
+}
+
+main .user-buttons .filter {
+    grid-area: filter;
+
+    display: flex;
+    width: 20vw;
+
+    padding-left: calc(20vw - 100px);
+}
+
+main .user-buttons .login {
+    grid-area: login;
+
+    display: flex;
+    width: 20vw;
+    
+}
+
+main .user-buttons input {
+    background-color: rgb(255,255,255);
+    border: 1px solid #ef6c2f;
+    width: calc(50vw - 100px);
+    height: 25px;
+}
+
+main .user-buttons button {
+    background-color: #ef6c2f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+
+    border: 0;
+    width: 100px;
+    height: 25px;
+}
+
+@media only screen and (max-width: 1000px) {
+    main .user-buttons {
+        top: 180px;
+        grid-template-areas:
+        'filter login'
+        'search search';
+    }
+
+    main .user-buttons button {margin-bottom: 10px;}
+
+    main .user-buttons .search {
+        width: 100vw;
+        padding-left: calc(30vw - 100px);
+    }
+
+    main .user-buttons input {
+        width: calc(40vw + 100px);
+    }
+
+    main .user-buttons .filter {
+        width: 50vw;
+        padding-left: calc(30vw - 100px);
+    }
+
+    main .user-buttons .login {
+        width: 50vw;
+        padding-left: calc(20vw);
+    }
+}
+
+/**************** Filter Menu ****************/
+main #filters {
+    background-color: white;
+    border: 1px solid #ef6c2f;
+    border-left: none;
+
+    padding: 10px;
+    padding-left: 80px;
+
+    width: 300px;
+
+    /*fix option to side of screen*/
+    position: fixed;
+    z-index: 996;
+    top: 280px;
+    left: 0;
+
+    transition: 0.5s;
+}
+
+main #filters.closed {
+    left: -300px;
+    transition: 0.5s;
+
+}
+
+main #filters div {
+    margin-top: 10px;
+}
+
+main #filters .option {
+    padding: 5px;
+    margin: 2px;
+    background-color: #f2f2f2;
+    transition: 0.3s;
+}
+
+main #filters .option:hover {
+    background-color: rgb(225,225,225);
+    transition: 0.3s;
+}
+
+/**************** Book Carousel ****************/
+.book-display-container {
+    margin-top: 100px;
+
+    display:flex;
+    justify-content: center;
+}
+
+.book-display-container img {
+    transition: 1s;
+    margin: 20px;
+}
+
+.book-display-container img:hover {
+    transition: 1s;
+    opacity: 0.6;
+}
+
+.book-display-container #book0 img {height: 0px;}
+.book-display-container #book1 img {height: 120px; margin-top: 120px;}
+.book-display-container #book2 img {height: 240px; margin-top: 60px;}
+.book-display-container #book3 img {height: 360px;}
+.book-display-container #book4 img {height: 240px; margin-top: 60px;}
+.book-display-container #book5 img {height: 120px; margin-top: 120px;}
+.book-display-container #book6 img {height: 0px;}
+
+
+/**************** Text Split ****************/
+
+.text-container {
+    display: grid;
+    grid-template-areas: 'left right';
+
+    margin-top: 20px;
+}
+
+.text-container .left {
+    grid-area: left;
+    padding: 30px;
+    width: 50vw;
+
+    margin-top: 5px;
+
+    text-align: right;
+    padding-left: 10vw;
+}
+
+.text-container .left p ,
+.text-container .left h2 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-container .right {
+    grid-area: right;
+    padding: 30px;
+    width: 50vw;
+
+    margin-top: 5px;
+
+    text-align: left;
+    padding-right: 10vw;
+}
+
+@media only screen and (max-width: 800px) {
+    .text-container .left {
+        grid-area: 1 / span 2;
+        text-align: left;
+        width: 100vw;
+        padding: 30px;
+    }
+
+    .text-container .right {
+        grid-area: 2 / span 2;
+        text-align: left;
+        width: 100vw;
+    }
+
+    .picture-container-left #text {padding-right: 30px;}
+    .picture-container-right #text {padding-left: 30px;}
+}
+
+
+
+/******************************************************/
+/**************** Search Result Styles ****************/
+/******************************************************/
+
+main #search-results {margin-top: 100px;}
+
+main #search-results .book {
+    margin: calc(50vw - 450px);
+
+    margin-top: 20px;
+    margin-bottom: 0;
+    max-width: 900px;
+
+    padding: 20px;
+    background-color: rgb(245,245,245);
+
+    height: 240px;
+
+    transition: 1s;
+
+    display: grid;
+    grid-template-areas:
+    'book content';
+}
+
+main #search-results .book img {
+    grid-area: book;
+    height: 200px;
+    margin-right: 20px;
+}
+
+main #search-results .book .txt {
+    grid-area: content;
+    overflow-y: hidden;
+}
+
+main #search-results .book .txt h1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+main #search-results .book .txt p {
+    margin-top: 3px;
+}
+
+/*Hover Box*/
+main #search-results .book:hover {
+    background-color: rgb(225,225,225);
+}
+
+/*Expanded Book Descriptions*/
+
+main #search-results .active {
+    transition: 1s;
+    height: max-content;
+}
+
+main #search-results .active .txt {
+    height: max-content;
+}
+
+main #search-results .active .txt h1 {
+    overflow: visible;
+    white-space:unset;
+}
+
+@media only screen and (max-width: 1000px) {
+    main #search-results {margin-top: 150px;}
+    main #search-results .book {margin-left: 5vw; margin-right: 5vw;}
+}
+
+
+/********************************************/
+/**************** Login Page ****************/
+/********************************************/
+
+main .login-box {
+    text-align: center;
+    margin-top: 100px;
+}
+
+main .login-box .input-field {margin: 20px;}
+
+main .login-box input {
+    background-color: rgb(255,255,255);
+    border: 1px solid #ef6c2f;
+    width: 130px;
+    height: 25px;
+    margin-left: 10px;
+}
+
+main .login-box button {
+    background-color: #ef6c2f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+
+    border: 0;
+    width: 100px;
+    height: 25px;
+
+    margin-bottom: 40px;
+}
+
+
+/********************************************************************/
+/**************** Contact Us / Resources Quicklinks  ****************/
+/********************************************************************/
+
+main .quicklink-header {
+    margin: auto;
+    max-width: 60vw;
+    min-width: 450px;
+
+    margin-top: 50px;
+    padding: 20px;
+}
+
+main .quicklinks {
+    margin: auto;
+    max-width: 60vw;
+    min-width: 450px;
+}
+
+main .quicklinks .quicklink {
+    background-color: #f2f2f2;
+    padding: 20px;
+    margin: 20px;
+
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+
+    transition: 0.3s;
+}
+
+main .quicklinks .quicklink:hover {
+    background-color: rgb(225,225,225);
+
+    transition: 0.3s;
+}
+
+main .quicklinks a {
+    text-decoration: none;
+}
+
+
+/***************************************/
+/**************** Forms ****************/
+/***************************************/
+
+main .details {
+    padding: 20px;
+    margin: auto;
+    max-width: 80vw;
+
+    margin-top: 50px;
+}
+
+main .form {
+    background-color: #f2f2f2;
+    padding: 20px;
+    margin: auto;
+    margin-top: 20px;
+    max-width: 80vw;
+}
+
+main .form input[type=text], main .form select, main .form textarea {
+    width: 100%;
+    padding: 12px;
+    
+    background-color: rgb(255,255,255);
+    border: 1px solid #ef6c2f;
+
+    box-sizing: border-box;
+
+    margin-top: 6px;
+    margin-bottom: 16px;
+    resize: vertical;
+}
+
+main .form input[type=submit] {
+    background-color: #ef6c2f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+
+    border: 0;
+    width: 100px;
+    height: 25px;
+
+    cursor: pointer;
+}
